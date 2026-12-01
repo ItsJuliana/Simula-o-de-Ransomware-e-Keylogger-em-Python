@@ -118,3 +118,13 @@ if __name__=="__main__":
 ```
 
 - A condição ``if __name__ == "__main__"`` garante que a função principal seja executada quando o script for iniciado diretamente.
+
+## Executando o script
+
+Após a execução do script, a mensagem "Ransomware executado! Arquivos criptografados!" foi exibida no terminal, indicando que o programa chegou ao final de sua execução.
+
+Para o experimento, foram utilizados dois arquivos de teste (``dados_confidenciais.txt`` e ``senhas.txt``), contendo informações fictícias que simulam dados de um possível alvo.
+
+Após a execução, foi possível verificar que o conteúdo original dos arquivos havia sido substituído pelos dados criptografados, tornando suas informações ilegíveis sem a utilização da chave correspondente.
+
+Esse comportamento representa uma das principais características de um ataque de ransomware: impedir que a vítima acesse seus próprios arquivos e, posteriormente, exigir uma quantia em dinheiro como condição para supostamente fornecer os meios necessários para a recuperação dos dados.
