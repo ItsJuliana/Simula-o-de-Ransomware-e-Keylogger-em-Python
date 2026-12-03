@@ -70,7 +70,7 @@ def encontrar_arquivos(diretorio):
             caminho = os.path.join(raiz, nome)
             if nome != "ransomware.py" and not nome.endswith(".key"):
                 lista.append(caminho)
-    return lista 
+    return lista
 ```
 
 - A função percorre recursivamente o diretório informado por meio de ``os.walk()``, identificando os arquivos presentes nas pastas e subpastas. Para cada arquivo encontrado, utiliza ``os.path.join()`` para construir seu caminho completo.
@@ -119,7 +119,7 @@ if __name__=="__main__":
 
 - A condição ``if __name__ == "__main__"`` garante que a função principal seja executada quando o script for iniciado diretamente.
 
-## Executando o script
+## 2.2 Executando o script
 
 Após a execução do script, a mensagem "Ransomware executado! Arquivos criptografados!" foi exibida no terminal, indicando que o programa chegou ao final de sua execução.
 
@@ -128,3 +128,86 @@ Para o experimento, foram utilizados dois arquivos de teste (``dados_confidencia
 Após a execução, foi possível verificar que o conteúdo original dos arquivos havia sido substituído pelos dados criptografados, tornando suas informações ilegíveis sem a utilização da chave correspondente.
 
 Esse comportamento representa uma das principais características de um ataque de ransomware: impedir que a vítima acesse seus próprios arquivos e, posteriormente, exigir uma quantia em dinheiro como condição para supostamente fornecer os meios necessários para a recuperação dos dados.
+
+## 2.3 Análise do código de descriptografia
+
+### Bibliotecas
+
+``` Python
+from cryptography.fernet import Fernet
+import os
+```
+
+- Serão utilizadas as mesmas bibliotecas do código de criptografia, Fernet para realizar a descriptografia simétrica e OS para interagir com o sistema operacional, utilizada para procurar os arquivos a serem descriptografados.
+
+### Carregar a chave
+
+``` Python
+def carregar_chave():
+    return open("chave.key", "rb").read()
+```
+
+- Função identica ao código anterior, responsável por recuperar a chave criptográfica armazenada no arquivo ``chave.key``. 
+
+### Processo de descriptografia
+
+``` Python
+def descriptografar_arquivo(arquivo,chave):
+    f = Fernet(chave)
+    with open(arquivo, "rb") as file:
+        dados = file.read()
+        dados_descriptografados = f.decrypt(dados)
+    with open(arquivo, "wb") as file:
+        file.write(dados_descriptografados)
+```
+
+- A função recebe o caminho de um arquivo e a chave criptográfica. Inicialmente, instancia o objeto Fernet e realiza a leitura dos dados criptografados em formato binário. Em seguida, utiliza o método ``decrypt()`` para descriptografar o conteúdo, verificando também sua integridade e autenticidade. Por fim, o arquivo original é sobrescrito pelos dados recuperados, permitindo novamente o acesso ao seu conteúdo.
+
+### Localização dos arquivos
+
+``` Python
+def encontrar_arquivos(diretorio):
+    lista = []
+    for raiz, _, arquivos in os.walk(diretorio):
+        for nome in arquivos:
+            caminho = os.path.join(raiz, nome)
+            if nome != "ransoware.py" and not nome.endswith(".key"):
+                lista.append(caminho)
+    return lista
+```
+
+- Função idêntica à utilizada no código anterior, responsável por percorrer o diretório informado e identificar os arquivos que serão submetidos à descriptografia. Assim como na etapa de criptografia, utiliza `os.walk()` para percorrer as pastas e `os.path.join()` para construir os caminhos completos. A condição `if` ignora o script especificado e os arquivos com extensão `.key`, adicionando os demais arquivos à lista.
+
+### Função principal
+
+``` Python
+def main():
+    chave = carregar_chave()
+    arquivos = encontrar_arquivos("test_files")
+    for arquivo in arquivos:
+        descriptografar_arquivo(arquivo, chave)
+    print("Arquivos restaurados com sucesso")
+```
+
+- A função executa as seguintes operações:
+- 1. Chama ``carregar_chave()`` para recuperar a chave armazenada.
+- 2. Chama ``encontrar_arquivos()`` para localizar os arquivos dentro do diretório test_files.
+- 3. Percorre a lista de arquivos e chama ``decriptografar_arquivo()`` para realizar a criptografia de cada um.
+- 4. Exibe uma mensagem no console indicando o término da execução.
+ 
+### Execução direta
+
+``` Python
+if __name__=="__main__":
+    main()
+```
+
+- A condição ``if __name__ == "__main__"`` garante que a função principal seja executada quando o script for iniciado diretamente.
+
+## 2.4 Execução do script de descriptografia
+
+pós a execução do script, a mensagem "Arquivos restaurados com sucesso" foi exibida no terminal, indicando que o programa chegou ao final de sua execução.
+
+Os dois arquivos de teste que haviam sido criptografados (``dados_confidenciais.txt e senhas.txt``) foram descriptografados com sucesso, recuperando seus conteúdos originais.
+
+Com isso, foi possível verificar o funcionamento do processo inverso de criptografia, demonstrando que a utilização da chave correspondente permite recuperar os dados protegidos pelo Fernet.
