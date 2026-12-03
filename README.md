@@ -319,3 +319,17 @@ with keyboard.Listener(on_press=on_press) as listener:
 
 - ``keyboard.Listener(on_press=on_press)`` cria um ouvinte de eventos do teclado e associa a função on_press aos eventos de pressionamento.
 - ``listener.join()`` mantém o fluxo principal do programa aguardando o encerramento do ouvinte.
+
+# 4 Medidas de Prevenção e Mitigação
+
+Algumas medidas que podem ser adotadas para prevenir e mitigar ataques de Ransomware e Keylogger incluem:
+- Antivírus e firewall atualizados, o antivírus auxilia na identificação e no bloqueio de arquivos e atividades maliciosas, enquanto o firewall monitora e controla as conexões de rede, contribuindo para a proteção do sistema.
+- Ferramentas de segurança com verificação de comportamento, algumas soluções de segurança utilizam análise de comportamento, inteligência artificial e machine learning para identificar atividades anormais que possam indicar uma ameaça.
+- Conscientizar usuários, links e anexos maliciosos enviados por e-mail são exemplos de meios utilizados para distribuir malwares. Por isso, é importante orientar os usuários a verificar a procedência de mensagens e arquivos antes de acessá-los.
+- Sempre utilizar ambientes de testes controlas (máquinas virtuais ou sandbox, por exemplo) ao analisar possíveis malwares, a fim de reduzir o risco de que o código afete a máquina principal. Esses ambientes também devem ser configurados com cuidado, evitando compartilhamentos desnecessários.
+
+# 5 Conclusão 
+
+Com os experimentos realizados, foi possível observar na prática o funcionamento de dois tipos de malware: ransomware e keylogger. Mesmo em simulações simples, foi possível compreender como essas ameaças podem comprometer a confidencialidade e a disponibilidade de informações.
+
+Os testes também demonstraram a importância de adotar medidas de prevenção, como o uso de ferramentas de segurança, a realização de backups e a conscientização dos usuários. Dessa forma, o estudo contribuiu para compreender melhor os riscos associados aos malwares e a importância de práticas de segurança da informação.
