@@ -1,5 +1,8 @@
 # Simula-o-de-Ransomware-e-Keylogger-em-Python
 
+## Sumário
+- [1 Introdução](#1-introdução)
+
 # 1 Introdução
 
 Projeto educacional desenvolvido em Python com o objetivo de estudar e simular o funcionamento de dois tipos de malware: ransomware e keylogger. O projeto apresenta uma análise técnica dos códigos, explorando seus mecanismos de funcionamento, possíveis impactos e estratégias de detecção, prevenção e mitigação.
@@ -211,3 +214,8 @@ pós a execução do script, a mensagem "Arquivos restaurados com sucesso" foi e
 Os dois arquivos de teste que haviam sido criptografados (``dados_confidenciais.txt e senhas.txt``) foram descriptografados com sucesso, recuperando seus conteúdos originais.
 
 Com isso, foi possível verificar o funcionamento do processo inverso de criptografia, demonstrando que a utilização da chave correspondente permite recuperar os dados protegidos pelo Fernet.
+
+# 3 Keylogger
+
+## 3.2 Análise do código
+
