@@ -190,10 +190,10 @@ def main():
 ```
 
 - A função executa as seguintes operações:
-- 1. Chama ``carregar_chave()`` para recuperar a chave armazenada.
-- 2. Chama ``encontrar_arquivos()`` para localizar os arquivos dentro do diretório test_files.
-- 3. Percorre a lista de arquivos e chama ``decriptografar_arquivo()`` para realizar a criptografia de cada um.
-- 4. Exibe uma mensagem no console indicando o término da execução.
+1. Chama ``carregar_chave()`` para recuperar a chave armazenada.
+2. Chama ``encontrar_arquivos()`` para localizar os arquivos dentro do diretório test_files.
+3. Percorre a lista de arquivos e chama ``decriptografar_arquivo()`` para realizar a criptografia de cada um.
+4. Exibe uma mensagem no console indicando o término da execução.
  
 ### Execução direta
 
