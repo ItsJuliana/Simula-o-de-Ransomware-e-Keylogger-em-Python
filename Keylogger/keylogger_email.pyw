@@ -8,7 +8,7 @@ log = ""
 #CONFIGURAÇÕES DE E-MAIL 
 EMAIL_ORIGEM = "email_de_teste"
 EMAIL_DESTINO = "email_de_teste"
-SENHA_EMAIL = "senha_de_aplicativo"
+SENHA_EMAIL = "senha"
 
 def enviar_email():
     global log 
